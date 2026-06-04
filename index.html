@@ -133,6 +133,16 @@ button{
 .option.correct{background:var(--verde);color:white;border-color:var(--verde)}
 .option.wrong{background:var(--vermelho);color:white;border-color:var(--vermelho)}
 .option.disabled{pointer-events:none;opacity:.95}
+.notice{
+  background:#fff0f3;
+  border:2px solid #e6a5af;
+  color:var(--vinho);
+  font-weight:900;
+  padding:10px;
+  border-radius:12px;
+  margin-top:10px;
+  text-align:center;
+}
 .badge{
   display:inline-block;
   padding:7px 10px;
@@ -420,9 +430,25 @@ function nextFromComment(){
   else renderQuiz();
 }
 function goNext(){
+  if(mode==="home"){
+    continueChallenge();
+    return;
+  }
   if(mode==="quiz"){
-    if(answers[current] !== undefined && answers[current] !== null) renderComment();
-  }else if(mode==="comment") nextFromComment();
+    if(answers[current] !== undefined && answers[current] !== null){
+      renderComment();
+    }else{
+      document.getElementById("feedback").innerHTML = `<div class="notice">⚠️ Marque uma alternativa primeiro. Depois clique em IR para ver o comentário.</div>`;
+    }
+    return;
+  }
+  if(mode==="comment"){
+    nextFromComment();
+    return;
+  }
+  if(mode==="final"){
+    goHome();
+  }
 }
 function prev(){
   if(mode==="comment"){renderQuiz();return}
@@ -452,5 +478,3 @@ function sendProgress(){
 </script>
 </body>
 </html>
-
-
