@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio Contabilidade Geral - Professor Moreira</title>
+<style>
+:root{
+  --vinho:#4a0711;
+  --vinho2:#6d0f1b;
+  --vinho3:#8f1d2c;
+  --claro:#fff4f6;
+  --texto:#2b0a10;
+  --verde:#16a34a;
+  --vermelho:#dc2626;
+  --amarelo:#facc15;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,var(--vinho),#230308);
+  color:var(--texto);
+  min-height:100vh;
+}
+.app{
+  max-width:430px;
+  margin:auto;
+  min-height:100vh;
+  background:#fff8f9;
+  position:relative;
+  overflow:hidden;
+  border-left:4px solid var(--vinho2);
+  border-right:4px solid var(--vinho2);
+}
+.header{
+  background:linear-gradient(135deg,var(--vinho),var(--vinho3));
+  color:white;
+  padding:16px 14px;
+  text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+.header h1{font-size:20px;margin:0 0 4px;font-weight:900}
+.header p{margin:0;font-size:13px;opacity:.95}
+.screen{display:none;padding:18px 14px 110px;animation:fade .25s}
+.screen.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{
+  background:white;
+  border:2px solid #f0c6cc;
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 8px 20px rgba(74,7,17,.16);
+  margin-bottom:14px;
+}
+.hero{
+  text-align:center;
+  background:linear-gradient(180deg,#fff,#ffecef);
+  border:3px solid var(--vinho3);
+}
+.hero h2{color:var(--vinho);font-size:24px;margin:4px 0 10px}
+.motiva{
+  background:#fff0f3;
+  color:var(--vinho);
+  font-weight:800;
+  padding:12px;
+  border-radius:14px;
+  margin:10px 0;
+  line-height:1.45;
+}
+input{
+  width:100%;
+  padding:14px;
+  font-size:17px;
+  border-radius:12px;
+  border:2px solid var(--vinho3);
+  outline:none;
+  margin:10px 0;
+}
+button{
+  border:none;
+  border-radius:14px;
+  padding:13px 14px;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+  margin:5px 0;
+}
+.btn-main{background:linear-gradient(135deg,var(--vinho),var(--vinho3));color:white;width:100%}
+.btn-light{background:#ffe3e8;color:var(--vinho);width:100%;border:2px solid #e6a5af}
+.btn-danger{background:#fee2e2;color:#991b1b;width:100%;border:2px solid #fca5a5}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:800;
+  color:var(--vinho);
+}
+.progress{
+  height:12px;
+  background:#f3c4cc;
+  border-radius:999px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.progress div{height:100%;background:linear-gradient(90deg,var(--vinho2),var(--vinho3));width:0%}
+.question-title{
+  color:var(--vinho);
+  font-size:20px;
+  font-weight:900;
+  margin:8px 0 12px;
+}
+.question-text{
+  font-size:17px;
+  line-height:1.45;
+  font-weight:700;
+}
+.option{
+  width:100%;
+  background:white;
+  border:2px solid #e6a5af;
+  color:var(--texto);
+  text-align:left;
+  margin:8px 0;
+  padding:13px;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:800;
+}
+.option:hover{background:#fff0f3}
+.option.correct{background:var(--verde);color:white;border-color:var(--verde)}
+.option.wrong{background:var(--vermelho);color:white;border-color:var(--vermelho)}
+.option.disabled{pointer-events:none;opacity:.95}
+.badge{
+  display:inline-block;
+  padding:7px 10px;
+  border-radius:999px;
+  color:white;
+  font-weight:900;
+  margin:4px 3px;
+  font-size:13px;
+}
+.ok{background:var(--verde)}
+.err{background:var(--vermelho)}
+.neutro{background:var(--vinho3)}
+.comment-box{
+  background:#fff0f3;
+  border-left:7px solid var(--vinho3);
+  padding:14px;
+  border-radius:12px;
+  font-size:16px;
+  line-height:1.5;
+}
+.answer-line{
+  font-size:18px;
+  font-weight:900;
+  color:var(--vinho);
+  margin-bottom:10px;
+}
+.nav{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:0;
+  max-width:430px;
+  width:100%;
+  background:#fff;
+  border-top:3px solid var(--vinho3);
+  padding:8px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr;
+  gap:6px;
+  z-index:10;
+}
+.nav button{
+  font-size:13px;
+  padding:10px 5px;
+  border-radius:11px;
+  margin:0;
+}
+.footer{
+  text-align:center;
+  font-size:12px;
+  color:var(--vinho);
+  font-weight:800;
+  padding:12px;
+}
+.result-big{
+  font-size:25px;
+  color:var(--vinho);
+  font-weight:900;
+  text-align:center;
+}
+.small{font-size:13px;color:#6b1b25;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>🍷 DESAFIO CONTABILIDADE GERAL</h1>
+    <p>Curso de Contabilidade Professor Moreira</p>
+  </div>
+
+  <section id="home" class="screen active">
+    <div class="card hero">
+      <h2>🏆 Desafio Intermediário</h2>
+      <div class="motiva">
+        🎯 50 questões de Contabilidade Geral<br>
+        ✅ Responda uma por vez<br>
+        💡 Veja o comentário logo depois<br>
+        🔥 Contabilidade se aprende resolvendo questões!
+      </div>
+      <input id="studentName" placeholder="Digite seu nome">
+      <button class="btn-main" onclick="startChallenge()">🚀 Começar o desafio</button>
+      <button class="btn-light" onclick="continueChallenge()">▶️ Continuar de onde parei</button>
+      <button class="btn-light" onclick="sendProgress()">📲 Enviar progressos ao professor</button>
+      <button class="btn-danger" onclick="resetAll()">🔄 Reiniciar tudo</button>
+    </div>
+    <div class="card">
+      <b>Mensagem do Professor Moreira:</b>
+      <p class="small">Não tenha medo da Contabilidade. Faça uma questão, veja o comentário, volte, repita e avance. Quem vence é quem não desiste.</p>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="card">
+      <div class="topbar">
+        <span id="studentLabel">Aluno: —</span>
+        <span id="scoreLabel">0 acertos</span>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="question-title" id="qTitle"></div>
+      <div class="question-text" id="qText"></div>
+      <div id="options"></div>
+      <div id="feedback"></div>
+    </div>
+  </section>
+
+  <section id="comment" class="screen">
+    <div class="card">
+      <div class="topbar">
+        <span id="commentStudent">Aluno: —</span>
+        <span id="commentScore">Pontuação</span>
+      </div>
+      <div class="progress"><div id="bar2"></div></div>
+      <div class="question-title" id="cTitle"></div>
+      <div class="answer-line" id="answerLine"></div>
+      <div class="comment-box" id="commentText"></div>
+      <button class="btn-main" onclick="nextFromComment()">➡️ Próxima questão</button>
+    </div>
+  </section>
+
+  <section id="final" class="screen">
+    <div class="card hero">
+      <h2>🏁 Desafio concluído!</h2>
+      <div class="result-big" id="finalScore"></div>
+      <p id="finalMsg"></p>
+      <button class="btn-main" onclick="sendProgress()">📲 Enviar resultado ao professor</button>
+      <button class="btn-danger" onclick="resetAll()">🔄 Refazer desafio</button>
+    </div>
+  </section>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira • WhatsApp do Professor</div>
+
+  <div class="nav">
+    <button class="btn-light" onclick="goHome()">🏠 Início</button>
+    <button class="btn-light" onclick="prev()">⬅️ Voltar</button>
+    <button class="btn-light" onclick="goNext()">➡️ Ir</button>
+    <button class="btn-danger" onclick="resetAll()">🔄 Reiniciar</button>
+  </div>
+</div>
+
+<script>
+const professorWhatsApp = "5561985323574";
+
+const questions = [
+{q:"De acordo com o CPC 00 (R2), um ativo é:",o:["Um recurso econômico presente controlado pela entidade como resultado de eventos passados.","Um bem de propriedade da empresa.","Um recurso que gera lucro.","Um bem tangível.","Um recurso adquirido mediante pagamento."],a:0,c:"Ativo é recurso econômico presente controlado pela entidade como resultado de eventos passados. O CPC 00 não exige propriedade jurídica nem pagamento para reconhecer um ativo."},
+{q:"Assinale a alternativa que representa um exemplo de ativo intangível:",o:["Veículo","Estoque","Marca adquirida","Caixa","Aplicação financeira"],a:2,c:"Marca adquirida pode ser reconhecida como ativo intangível. Veículo é imobilizado; estoque é ativo circulante; caixa é disponibilidade."},
+{q:"A equação fundamental do patrimônio é:",o:["Ativo = Passivo − Patrimônio Líquido","Ativo + Passivo = Patrimônio Líquido","Ativo = Passivo + Patrimônio Líquido","Ativo − Patrimônio Líquido = Receita","Ativo = Receita + Despesa"],a:2,c:"A equação básica é: Ativo = Passivo + Patrimônio Líquido. Ela mostra a origem dos recursos que financiam os ativos."},
+{q:"A compra de mercadorias a prazo provoca:",o:["Aumento do Ativo e aumento do Passivo.","Aumento do Ativo e redução do Passivo.","Aumento do Ativo e redução do PL.","Apenas aumento do Ativo.","Apenas aumento do Passivo."],a:0,c:"Mercadorias aumentam o estoque, que é ativo. Como a compra foi a prazo, surge obrigação com fornecedores, aumentando o passivo."},
+{q:"O pagamento de fornecedores com dinheiro em caixa provoca:",o:["Redução do Ativo e redução do Passivo.","Redução do Ativo e aumento do Passivo.","Aumento do Ativo e redução do Passivo.","Redução do PL.","Aumento do PL."],a:0,c:"Ao pagar fornecedor, sai dinheiro do caixa, reduzindo o ativo. Ao mesmo tempo, a dívida com fornecedor é baixada, reduzindo o passivo."},
+{q:"A depreciação acumulada é classificada como:",o:["Passivo.","Receita.","Conta redutora do ativo.","Despesa antecipada.","Patrimônio Líquido."],a:2,c:"Depreciação acumulada reduz o valor contábil do ativo imobilizado. Por isso, é conta retificadora ou redutora do ativo."},
+{q:"O regime de competência determina que:",o:["As receitas e despesas sejam reconhecidas quando recebidas ou pagas.","As receitas e despesas sejam reconhecidas quando ocorrem.","Apenas as receitas sejam reconhecidas quando ocorridas.","Apenas as despesas sejam reconhecidas quando pagas.","Somente o caixa seja considerado."],a:1,c:"No regime de competência, receitas e despesas são reconhecidas no período em que ocorrem, independentemente do recebimento ou pagamento."},
+{q:"A provisão para férias é reconhecida:",o:["Apenas quando paga.","Apenas quando vencida.","Pelo regime de competência.","No encerramento do exercício.","Quando autorizada pela diretoria."],a:2,c:"As férias vão sendo apropriadas conforme o empregado presta serviço. Portanto, seu reconhecimento segue o regime de competência."},
+{q:"O saldo credor de uma conta do ativo normalmente indica:",o:["Situação anormal.","Situação normal.","Receita.","Lucro.","Passivo."],a:0,c:"Contas do ativo normalmente têm saldo devedor. Saldo credor em conta do ativo, em regra, é situação anormal ou conta redutora."},
+{q:"A conta Capital Social pertence ao:",o:["Ativo.","Passivo Circulante.","Patrimônio Líquido.","Resultado.","Ativo Não Circulante."],a:2,c:"Capital Social representa investimento dos sócios na entidade e integra o Patrimônio Líquido."},
+{q:"A venda de mercadorias à vista gera:",o:["Receita e entrada de caixa.","Apenas receita.","Apenas caixa.","Despesa.","Passivo."],a:0,c:"Na venda à vista, há reconhecimento da receita de venda e entrada de dinheiro no caixa ou banco."},
+{q:"O CMV significa:",o:["Controle de Mercadorias Vendidas.","Custo das Mercadorias Vendidas.","Cálculo Médio de Vendas.","Compra Média de Vendas.","Controle de Materiais Vendidos."],a:1,c:"CMV é o Custo das Mercadorias Vendidas, representando o custo dos estoques que foram vendidos."},
+{q:"O estoque final é obtido pela fórmula:",o:["EI + Compras + EF = CMV","EI + Compras − CMV = EF","Compras − CMV = EF","EI − Compras = EF","CMV − Compras = EF"],a:1,c:"A fórmula básica é: CMV = EI + Compras − EF. Reorganizando: EF = EI + Compras − CMV."},
+{q:"O método PEPS considera que:",o:["As últimas entradas são as primeiras saídas.","As primeiras entradas são as primeiras saídas.","O custo médio é obrigatório.","O estoque é avaliado pelo valor de mercado.","O estoque não sofre movimentação."],a:1,c:"PEPS significa Primeiro que Entra, Primeiro que Sai. As mercadorias mais antigas são consideradas vendidas primeiro."},
+{q:"A conta Clientes representa:",o:["Obrigação.","Receita.","Direito.","Despesa.","Investimento."],a:2,c:"Clientes representa valores que a empresa tem a receber. Portanto, é um direito classificado no ativo."},
+{q:"Uma duplicata a receber é classificada como:",o:["Passivo.","Direito.","Receita.","Despesa.","Patrimônio Líquido."],a:1,c:"Duplicata a receber representa valor que a empresa tem direito de receber de terceiros."},
+{q:"O pagamento antecipado de seguro gera inicialmente:",o:["Receita.","Despesa.","Ativo.","Passivo.","Patrimônio Líquido."],a:2,c:"Seguro pago antecipadamente é registrado inicialmente como despesa antecipada, no ativo, e apropriado ao resultado com o passar do tempo."},
+{q:"O reconhecimento mensal do seguro provoca:",o:["Receita.","Despesa.","Passivo.","Lucro.","Capital."],a:1,c:"À medida que o tempo passa, o seguro antecipado é consumido e reconhecido como despesa de seguro."},
+{q:"A compra de máquina para uso na produção é registrada no:",o:["Estoque.","Imobilizado.","Intangível.","Investimento.","Caixa."],a:1,c:"Máquina usada na produção é ativo imobilizado, pois será utilizada na operação da entidade por mais de um período."},
+{q:"A vida útil econômica é utilizada para cálculo da:",o:["Receita.","Depreciação.","Provisão.","Amortização financeira.","Reserva."],a:1,c:"A depreciação distribui o valor depreciável do ativo ao longo de sua vida útil econômica."},
+{q:"Receita antecipada representa:",o:["Direito.","Despesa.","Patrimônio Líquido.","Passivo.","Investimento."],a:3,c:"Receita antecipada representa obrigação de entregar bens ou prestar serviços no futuro. Por isso, é passivo."},
+{q:"Empréstimos bancários obtidos aumentam:",o:["Ativo e Passivo.","Ativo e PL.","Passivo e PL.","Apenas Ativo.","Apenas PL."],a:0,c:"Ao obter empréstimo, entra dinheiro no caixa ou banco, aumentando o ativo, e surge obrigação com banco, aumentando o passivo."},
+{q:"O Balanço Patrimonial evidencia:",o:["Receitas e despesas.","Fluxo de caixa.","Situação patrimonial.","Resultado operacional.","Lucro líquido."],a:2,c:"O Balanço Patrimonial apresenta a situação patrimonial e financeira da entidade em determinada data."},
+{q:"A DRE tem por finalidade evidenciar:",o:["Fluxos financeiros.","Patrimônio.","Resultado do período.","Capital Social.","Caixa."],a:2,c:"A Demonstração do Resultado evidencia receitas, despesas, ganhos e perdas, apurando o resultado do período."},
+{q:"O lucro líquido do exercício aumenta:",o:["Passivo.","Estoques.","Patrimônio Líquido.","Caixa obrigatoriamente.","Imobilizado."],a:2,c:"O lucro líquido aumenta o Patrimônio Líquido, normalmente por meio de lucros acumulados ou reservas, conforme destinação."},
+{q:"Dividendos a pagar são classificados como:",o:["Ativo.","Passivo.","Receita.","Despesa.","PL."],a:1,c:"Após declarados, os dividendos a pagar representam obrigação da entidade com os sócios ou acionistas."},
+{q:"A reserva legal é constituída a partir do:",o:["Ativo.","Passivo.","Lucro.","Caixa.","Estoque."],a:2,c:"A reserva legal é uma destinação do lucro líquido do exercício, conforme regras societárias."},
+{q:"O goodwill surge normalmente em:",o:["Compra de estoques.","Combinação de negócios.","Venda de mercadorias.","Empréstimos.","Aplicações financeiras."],a:1,c:"O goodwill surge em combinação de negócios quando o valor pago excede a participação adquirida no valor justo dos ativos líquidos identificáveis."},
+{q:"A amortização é aplicada principalmente a:",o:["Terrenos.","Estoques.","Intangíveis de vida útil definida.","Caixa.","Fornecedores."],a:2,c:"Ativos intangíveis com vida útil definida são amortizados ao longo do período em que geram benefícios econômicos."},
+{q:"O ajuste a valor presente busca:",o:["Atualizar valores monetários.","Registrar depreciação.","Registrar estoques.","Registrar reservas.","Apurar dividendos."],a:0,c:"O ajuste a valor presente reconhece o efeito financeiro do tempo sobre valores a receber ou a pagar de longo prazo ou relevantes."},
+{q:"Despesas antecipadas são classificadas como:",o:["Passivo.","Ativo.","Receita.","Patrimônio Líquido.","Resultado."],a:1,c:"Despesas antecipadas representam benefícios econômicos futuros já pagos, sendo classificadas inicialmente no ativo."},
+{q:"A provisão para contingência passiva somente é reconhecida quando:",o:["Existe possibilidade remota.","Existe obrigação presente e estimativa confiável.","Houver autorização da diretoria.","Existir processo judicial.","Houver pagamento."],a:1,c:"A provisão é reconhecida quando há obrigação presente, saída provável de recursos e estimativa confiável do valor."},
+{q:"A redução ao valor recuperável refere-se ao:",o:["Ajuste de depreciação.","Impairment.","Reserva legal.","Ajuste a valor justo.","Ajuste cambial."],a:1,c:"Redução ao valor recuperável é o impairment, reconhecido quando o valor contábil excede o valor recuperável do ativo."},
+{q:"A conta Fornecedores normalmente apresenta saldo:",o:["Devedor.","Credor.","Nulo.","Variável.","Redutor."],a:1,c:"Fornecedores é obrigação da empresa. Contas do passivo normalmente possuem saldo credor."},
+{q:"A integralização de capital em dinheiro provoca:",o:["Aumento do Ativo e do PL.","Aumento do Ativo e Passivo.","Aumento do Passivo e PL.","Apenas PL.","Apenas Ativo."],a:0,c:"Ao integralizar capital em dinheiro, o caixa aumenta e o capital social, no Patrimônio Líquido, também aumenta."},
+{q:"A conta Salários a Pagar é:",o:["Ativo.","Receita.","Passivo.","Despesa.","PL."],a:2,c:"Salários a pagar representam obrigação da entidade com empregados. Portanto, é passivo."},
+{q:"A aquisição de mercadorias para revenda afeta inicialmente:",o:["Resultado.","Estoques.","Lucro.","Receita.","Reserva."],a:1,c:"Mercadorias compradas para revenda são registradas inicialmente em estoques, no ativo circulante."},
+{q:"O princípio da continuidade pressupõe que a entidade:",o:["Será encerrada em breve.","Continuará em operação no futuro previsível.","Não terá lucros.","Não terá dívidas.","Não fará investimentos."],a:1,c:"A continuidade pressupõe que a entidade continuará em operação no futuro previsível, sem intenção ou necessidade de liquidação."},
+{q:"A conta Juros Ativos é classificada como:",o:["Receita.","Despesa.","Passivo.","PL.","Ativo."],a:0,c:"Juros ativos representam receita financeira obtida pela entidade."},
+{q:"A conta Juros Passivos é classificada como:",o:["Receita.","Ativo.","Despesa.","Passivo.","PL."],a:2,c:"Juros passivos representam despesa financeira, normalmente decorrente de empréstimos, financiamentos ou atraso em pagamentos."},
+{q:"O Patrimônio Líquido representa:",o:["Os bens da empresa.","As obrigações.","Interesse residual nos ativos após dedução dos passivos.","Receitas futuras.","Apenas capital social."],a:2,c:"Patrimônio Líquido é o interesse residual nos ativos da entidade depois de deduzidos todos os passivos."},
+{q:"A DFC evidencia:",o:["Resultado.","Fluxos de caixa.","Patrimônio.","Estoques.","Reservas."],a:1,c:"A Demonstração dos Fluxos de Caixa evidencia entradas e saídas de caixa e equivalentes de caixa."},
+{q:"A Demonstração do Valor Adicionado evidencia:",o:["Lucro.","Caixa.","Riqueza gerada e distribuída.","Estoques.","Dividendos."],a:2,c:"A DVA mostra a riqueza gerada pela entidade e como ela foi distribuída entre empregados, governo, financiadores e sócios."},
+{q:"A conta Estoques pertence ao:",o:["Ativo Circulante.","Ativo Não Circulante.","Passivo.","PL.","Resultado."],a:0,c:"Estoques são bens destinados à venda, produção ou consumo no ciclo operacional. Em regra, pertencem ao Ativo Circulante."},
+{q:"Terrenos normalmente:",o:["Sofrem depreciação.","Sofrem amortização.","Não sofrem depreciação.","São despesas.","São receitas."],a:2,c:"Terrenos normalmente têm vida útil indefinida e, por isso, não são depreciados, salvo situações específicas."},
+{q:"A conta Receita de Serviços possui natureza:",o:["Devedora.","Credora.","Ativa.","Redutora.","Patrimonial."],a:1,c:"Receitas possuem natureza credora, pois aumentam o Patrimônio Líquido."},
+{q:"O pagamento de despesa antecipadamente gera inicialmente:",o:["Despesa.","Receita.","Ativo.","Passivo.","Lucro."],a:2,c:"Quando a despesa é paga antes de ser consumida, registra-se inicialmente um ativo, chamado despesa antecipada."},
+{q:"O reconhecimento de uma despesa reduz:",o:["Ativo obrigatoriamente.","Passivo obrigatoriamente.","Patrimônio Líquido.","Receita.","Capital Social."],a:2,c:"Despesas reduzem o resultado e, consequentemente, reduzem o Patrimônio Líquido."},
+{q:"O método das partidas dobradas determina que:",o:["Todo débito possui crédito correspondente.","Apenas ativos são debitados.","Apenas passivos são creditados.","Toda conta tem saldo credor.","Toda conta tem saldo devedor."],a:0,c:"No método das partidas dobradas, para cada débito há crédito correspondente de igual valor."},
+{q:"O balancete de verificação tem como objetivo principal:",o:["Apurar lucro.","Elaborar a DFC.","Verificar a igualdade entre débitos e créditos.","Apurar tributos.","Elaborar o fluxo de caixa."],a:2,c:"O balancete de verificação confere se a soma dos saldos devedores é igual à soma dos saldos credores."}
+];
+
+let current = Number(localStorage.getItem("cg_current") || 0);
+let answers = JSON.parse(localStorage.getItem("cg_answers") || "[]");
+let student = localStorage.getItem("cg_student") || "";
+let mode = "home";
+
+document.getElementById("studentName").value = student;
+
+function save(){
+  localStorage.setItem("cg_current", current);
+  localStorage.setItem("cg_answers", JSON.stringify(answers));
+  localStorage.setItem("cg_student", student);
+}
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  mode=id;
+}
+function stats(){
+  let answered = answers.filter(x=>x !== undefined && x !== null).length;
+  let correct = answers.filter((x,i)=>x === questions[i].a).length;
+  let wrong = answered - correct;
+  return {answered,correct,wrong};
+}
+function startChallenge(){
+  student = document.getElementById("studentName").value.trim() || "Aluno";
+  current = 0;
+  answers = [];
+  save();
+  renderQuiz();
+}
+function continueChallenge(){
+  student = document.getElementById("studentName").value.trim() || student || "Aluno";
+  save();
+  renderQuiz();
+}
+function renderQuiz(){
+  if(current >= questions.length){renderFinal();return}
+  show("quiz");
+  const q = questions[current];
+  const st = stats();
+  document.getElementById("studentLabel").textContent = "Aluno: " + (student || "Aluno");
+  document.getElementById("scoreLabel").textContent = `${st.correct} acertos • ${st.wrong} erros`;
+  document.getElementById("bar").style.width = ((current)/questions.length*100)+"%";
+  document.getElementById("qTitle").textContent = `Questão ${current+1} de ${questions.length}`;
+  document.getElementById("qText").textContent = q.q;
+  const opt = document.getElementById("options");
+  opt.innerHTML = "";
+  const selected = answers[current];
+  q.o.forEach((txt,i)=>{
+    const b=document.createElement("button");
+    b.className="option";
+    b.innerHTML = `<b>${String.fromCharCode(65+i)})</b> ${txt}`;
+    if(selected !== undefined && selected !== null){
+      b.classList.add("disabled");
+      if(i===q.a)b.classList.add("correct");
+      if(i===selected && i!==q.a)b.classList.add("wrong");
+    }
+    b.onclick=()=>answer(i);
+    opt.appendChild(b);
+  });
+  const fb=document.getElementById("feedback");
+  if(selected !== undefined && selected !== null){
+    fb.innerHTML = selected===q.a ? `<span class="badge ok">✅ Resposta correta</span>` : `<span class="badge err">❌ Resposta errada</span><span class="badge ok">Correta: ${String.fromCharCode(65+q.a)}</span>`;
+    setTimeout(()=>renderComment(),700);
+  }else fb.innerHTML = `<span class="badge neutro">Escolha uma alternativa</span>`;
+}
+function answer(i){
+  answers[current]=i;
+  save();
+  renderQuiz();
+}
+function renderComment(){
+  const q=questions[current];
+  const selected=answers[current];
+  const st=stats();
+  show("comment");
+  document.getElementById("commentStudent").textContent = "Aluno: " + (student || "Aluno");
+  document.getElementById("commentScore").textContent = `${st.correct} acertos • ${st.wrong} erros`;
+  document.getElementById("bar2").style.width = ((current+1)/questions.length*100)+"%";
+  document.getElementById("cTitle").textContent = `Comentário da Questão ${current+1}`;
+  document.getElementById("answerLine").innerHTML = selected===q.a
+    ? `✅ Você acertou! Gabarito: ${String.fromCharCode(65+q.a)}`
+    : `❌ Você errou. Sua resposta: ${String.fromCharCode(65+selected)} | Gabarito: ${String.fromCharCode(65+q.a)}`;
+  document.getElementById("commentText").textContent = q.c;
+}
+function nextFromComment(){
+  current++;
+  save();
+  if(current>=questions.length) renderFinal();
+  else renderQuiz();
+}
+function goNext(){
+  if(mode==="quiz"){
+    if(answers[current] !== undefined && answers[current] !== null) renderComment();
+  }else if(mode==="comment") nextFromComment();
+}
+function prev(){
+  if(mode==="comment"){renderQuiz();return}
+  if(current>0){current--;save();renderQuiz();}
+}
+function goHome(){save();show("home")}
+function resetAll(){
+  if(confirm("Deseja realmente reiniciar todo o desafio?")){
+    current=0; answers=[]; save(); renderQuiz();
+  }
+}
+function renderFinal(){
+  show("final");
+  const st=stats();
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("finalScore").textContent = `${st.correct}/${questions.length} acertos`;
+  let pct=Math.round(st.correct/questions.length*100);
+  document.getElementById("finalMsg").innerHTML = `Aluno: <b>${student || "Aluno"}</b><br>Percentual: <b>${pct}%</b><br>${pct>=80?"🏆 Excelente desempenho!":pct>=60?"👏 Bom desempenho. Revise os erros.":"📚 Continue treinando. A aprovação vem com repetição!"}`;
+}
+function sendProgress(){
+  student = document.getElementById("studentName").value.trim() || student || "Aluno";
+  const st=stats();
+  const pct = Math.round((st.correct/questions.length)*100);
+  const msg = `Professor Moreira, segue meu progresso no Desafio de Contabilidade Geral:%0A%0AAluno: ${encodeURIComponent(student)}%0AQuestões respondidas: ${st.answered}/50%0AAcertos: ${st.correct}%0AErros: ${st.wrong}%0AAproveitamento: ${pct}%25%0AQuestão atual: ${Math.min(current+1,50)}`;
+  window.open(`https://wa.me/${professorWhatsApp}?text=${msg}`,"_blank");
+}
+</script>
+</body>
+</html>
+
+
